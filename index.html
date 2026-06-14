@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Масажний салон</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #f5f0eb;
+    --beige: #ede8e0;
+    --sand: #d9cfc3;
+    --dark: #1e1e1e;
+    --charcoal: #3a3a3a;
+    --mid: #6b6056;
+    --accent: #4a7c6b;
+    --accent-light: #5a9082;
+    --white: #ffffff;
+    --gold: #c9a96e;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--dark);
+    background: var(--white);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    padding: 0 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 600;
+    color: var(--dark);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--charcoal); font-size: 13px; transition: color .2s; }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-phone { font-size: 13px; font-weight: 500; color: var(--dark); }
+
+  /* HERO */
+  .hero {
+    margin-top: 56px;
+    min-height: 90vh;
+    position: relative;
+    display: flex; align-items: center;
+    background: url('https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=1600&auto=format&fit=crop&q=85') center/cover no-repeat;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(100deg, rgba(28,14,8,0.88) 0%, rgba(40,20,10,0.65) 55%, rgba(20,10,5,0.30) 100%);
+  }
+  .hero-text {
+    position: relative; z-index: 1;
+    padding: 80px 80px;
+    max-width: 640px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .hero-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 4.5vw, 62px);
+    font-weight: 700;
+    line-height: 1.12;
+    color: #fff;
+    margin-bottom: 24px;
+    text-shadow: 0 2px 16px rgba(0,0,0,0.4);
+  }
+  .hero-text p {
+    font-size: 17px; color: rgba(255,255,255,0.82); margin-bottom: 40px; max-width: 420px; line-height: 1.7;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 14px 32px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    border: none; cursor: pointer;
+    transition: background .2s, transform .15s;
+    align-self: flex-start;
+  }
+  .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
+  .hero-image { display: none; }
+
+  /* SECTION BASE */
+  section { padding: 80px 48px; }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 16px;
+    color: var(--dark);
+  }
+  .section-sub {
+    text-align: center; color: var(--mid); font-size: 15px;
+    max-width: 560px; margin: 0 auto 52px;
+    line-height: 1.7;
+  }
+
+  /* PROBLEM / BOOKING FORM */
+  .problem-section { background: var(--cream); }
+  .problem-section .section-title { text-align: center; }
+  .booking-form {
+    max-width: 600px; margin: 0 auto;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .booking-form select,
+  .booking-form input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1.5px solid var(--sand);
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--charcoal);
+    background: white;
+    appearance: none;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .booking-form select:focus,
+  .booking-form input:focus { border-color: #2563eb; }
+  .booking-form .btn-primary { align-self: center; padding: 14px 48px; }
+
+  /* PROMO BANNER */
+  .promo-banner {
+    background: #2563eb;
+    color: white;
+    text-align: center;
+    padding: 40px 48px;
+  }
+  .promo-banner p { font-size: 18px; font-weight: 500; margin-bottom: 20px; }
+  .btn-outline-white {
+    display: inline-block;
+    border: 2px solid white;
+    color: white;
+    padding: 12px 32px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background .2s;
+  }
+  .btn-outline-white:hover { background: rgba(255,255,255,0.15); }
+
+  /* MASSAGE TYPES */
+  .types-section { background: var(--white); }
+  .types-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .type-card {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    transition: transform .2s, box-shadow .2s;
+    cursor: pointer;
+  }
+  .type-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,0.12); }
+  .type-card img {
+    width: 100%; height: 180px; object-fit: cover; display: block;
+  }
+  .type-card-body { padding: 18px; }
+  .type-card-body h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .type-card-body p { font-size: 13px; color: var(--mid); line-height: 1.5; margin-bottom: 10px; }
+  .type-card-body .price { font-size: 14px; font-weight: 600; color: #2563eb; }
+
+  /* FIRST SESSION */
+  .first-session { background: var(--beige); }
+  .session-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+    max-width: 1000px; margin: 0 auto; align-items: center;
+  }
+  .session-image { border-radius: 12px; overflow: hidden; }
+  .session-image img { width: 100%; height: 380px; object-fit: cover; display: block; }
+  .session-steps { display: flex; flex-direction: column; gap: 24px; }
+  .step-item { display: flex; align-items: flex-start; gap: 16px; }
+  .step-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: #2563eb; color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 600; flex-shrink: 0;
+  }
+  .step-item h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .step-item p { font-size: 13px; color: var(--mid); }
+
+  /* ABOUT / TRUST */
+  .trust-section { background: var(--white); }
+  .trust-inner {
+    max-width: 1000px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start;
+  }
+  .trust-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+  .trust-list li {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 14px; color: var(--charcoal); line-height: 1.5;
+  }
+  .trust-list li::before {
+    content: '✓'; color: #2563eb; font-weight: 700; flex-shrink: 0; margin-top: 2px;
+  }
+  .certs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .cert-box {
+    border: 1.5px solid var(--sand);
+    border-radius: 8px;
+    padding: 20px;
+    background: var(--cream);
+    text-align: center;
+  }
+  .cert-box .cert-icon { font-size: 32px; margin-bottom: 10px; }
+  .cert-box p { font-size: 12px; color: var(--mid); line-height: 1.4; }
+
+  /* SPECIALIST */
+  .specialist-section {
+    background: var(--dark);
+    color: white;
+    display: grid; grid-template-columns: 1fr 1fr;
+    min-height: 400px;
+  }
+  .specialist-image {
+    background: url('https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=700&auto=format&fit=crop&q=85') center top/cover no-repeat;
+    min-height: 400px;
+  }
+  .specialist-text {
+    padding: 64px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .specialist-text .eyebrow {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+  }
+  .specialist-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px; margin-bottom: 20px;
+  }
+  .specialist-text p { font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.8; }
+
+  /* REVIEWS */
+  .reviews-section { background: var(--cream); }
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px; max-width: 1000px; margin: 0 auto;
+  }
+  .review-card {
+    background: white;
+    border-radius: 10px;
+    padding: 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .review-header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .review-avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--sand); overflow: hidden; flex-shrink: 0;
+  }
+  .review-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .review-name { font-weight: 600; font-size: 14px; }
+  .review-stars { color: #f59e0b; font-size: 13px; }
+  .review-text { font-size: 13px; color: var(--mid); line-height: 1.6; }
+
+  /* PRICING */
+  .pricing-section { background: var(--white); }
+  .pricing-table {
+    max-width: 900px; margin: 0 auto;
+    border: 1px solid var(--sand);
+    border-radius: 10px; overflow: hidden;
+  }
+  .pricing-row {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    padding: 16px 28px;
+    border-bottom: 1px solid var(--sand);
+    align-items: center;
+    transition: background .15s;
+  }
+  .pricing-row:last-child { border-bottom: none; }
+  .pricing-row:hover { background: var(--cream); }
+  .pricing-row.header {
+    background: var(--dark); color: white;
+    font-size: 12px; text-transform: uppercase; letter-spacing: 1px;
+  }
+  .pricing-row.header:hover { background: var(--dark); }
+  .price-name { font-size: 14px; font-weight: 500; }
+  .price-duration { font-size: 13px; color: var(--mid); }
+  .price-amount { font-size: 15px; font-weight: 600; color: #2563eb; text-align: right; }
+  .pricing-cta { text-align: center; margin-top: 32px; }
+
+  /* GIFT */
+  .gift-section {
+    background: linear-gradient(135deg, #2d4a3e 0%, #1a3028 100%);
+    color: white;
+    display: grid; grid-template-columns: 1fr 1fr;
+    min-height: 360px;
+  }
+  .gift-image {
+    background: url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=700&auto=format&fit=crop&q=85') center/cover no-repeat;
+    opacity: 0.7;
+  }
+  .gift-text {
+    padding: 64px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .gift-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; line-height: 1.2;
+    margin-bottom: 20px;
+  }
+  .gift-text p { font-size: 14px; color: rgba(255,255,255,0.8); margin-bottom: 28px; line-height: 1.7; }
+  .btn-gold {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--dark);
+    padding: 14px 36px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    align-self: flex-start;
+    transition: opacity .2s;
+  }
+  .btn-gold:hover { opacity: 0.85; }
+
+  /* FAQ */
+  .faq-section { background: var(--cream); }
+  .faq-list { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 0; }
+  .faq-item {
+    border-bottom: 1px solid var(--sand);
+    overflow: hidden;
+  }
+  .faq-question {
+    width: 100%; background: none; border: none;
+    text-align: left; padding: 20px 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px; font-weight: 500; color: var(--dark);
+    cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    transition: color .2s;
+  }
+  .faq-question:hover { color: #2563eb; }
+  .faq-icon { font-size: 20px; color: #2563eb; transition: transform .3s; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-answer {
+    font-size: 14px; color: var(--mid); line-height: 1.7;
+    padding: 0 8px; max-height: 0; overflow: hidden;
+    transition: max-height .3s ease, padding .3s;
+  }
+  .faq-item.open .faq-answer { max-height: 200px; padding: 0 8px 20px; }
+
+  /* BOOKING */
+  .booking-section { background: var(--white); }
+  .booking-inner { max-width: 600px; margin: 0 auto; }
+  .booking-form-2 { display: flex; flex-direction: column; gap: 14px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .booking-form-2 input,
+  .booking-form-2 select {
+    width: 100%; padding: 14px 18px;
+    border: 1.5px solid var(--sand);
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px; color: var(--charcoal);
+    background: white; appearance: none; outline: none;
+    transition: border-color .2s;
+  }
+  .booking-form-2 input:focus,
+  .booking-form-2 select:focus { border-color: #2563eb; }
+  .booking-form-2 .btn-primary { align-self: center; padding: 14px 56px; margin-top: 8px; }
+
+  /* CONTACTS */
+  .contacts-section { background: var(--dark); color: white; }
+  .contacts-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+  .contacts-inner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px; margin-bottom: 40px; color: white;
+  }
+  .contacts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-bottom: 40px; }
+  .contact-item h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); margin-bottom: 8px; }
+  .contact-item p { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.6; }
+  .contact-item a { color: rgba(255,255,255,0.8); text-decoration: none; }
+  .contact-item a:hover { color: var(--gold); }
+  .social-links { display: flex; justify-content: center; gap: 16px; }
+  .social-link {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white; text-decoration: none; font-size: 16px;
+    transition: border-color .2s, background .2s;
+    overflow: hidden;
+  }
+  .social-link:hover { border-color: var(--gold); background: rgba(201,169,110,0.1); }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-image { height: 300px; }
+    .hero-text { padding: 48px 24px; }
+    section { padding: 60px 20px; }
+    .session-grid, .trust-inner, .specialist-section, .gift-section { grid-template-columns: 1fr; }
+    .specialist-image, .gift-image { height: 260px; }
+    .specialist-text, .gift-text { padding: 40px 24px; }
+    .form-row { grid-template-columns: 1fr; }
+    .contacts-grid { grid-template-columns: 1fr; gap: 20px; }
+    .pricing-row { grid-template-columns: 1fr 1fr; }
+    .pricing-row .price-duration { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Масажний салон</a>
+  <ul class="nav-links">
+    <li><a href="#types">Послуги</a></li>
+    <li><a href="#about">Про нас</a></li>
+    <li><a href="#reviews">Відгуки</a></li>
+    <li><a href="#pricing">Ціни</a></li>
+    <li><a href="#contacts">Контакти</a></li>
+  </ul>
+  <div class="nav-phone">+38 (099) 123-45-67</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-text">
+    <h1>Позбавтесь болю, напруги та втоми</h1>
+    <p>Професійний масаж для відновлення тіла та душі. Перший сеанс — вже сьогодні.</p>
+    <a href="#booking" class="btn-primary">Записатись на масаж</a>
+  </div>
+  <div class="hero-image"></div>
+</div>
+
+<!-- PROBLEM + BOOKING FORM -->
+<section class="problem-section" id="problem">
+  <h2 class="section-title">Відчуваєте втому, біль або постійну напругу в тілі?</h2>
+  <p class="section-sub">Ми допоможемо вам повернути легкість і комфорт. Запишіться просто зараз — це займе менше хвилини.</p>
+  <div class="booking-form">
+    <select>
+      <option value="">Вид масажу</option>
+      <option>Класичний масаж</option>
+      <option>Спортивний масаж</option>
+      <option>Релакс масаж</option>
+      <option>Антицелюлітний масаж</option>
+      <option>Масаж спини</option>
+    </select>
+    <select>
+      <option value="">Скоріше потрібне обслуговування</option>
+      <option>Сьогодні</option>
+      <option>Завтра</option>
+      <option>Цього тижня</option>
+      <option>Цього місяця</option>
+    </select>
+    <select>
+      <option value="">Відновлення після травми або болю</option>
+      <option>Так, після травми</option>
+      <option>Хронічний біль</option>
+      <option>Стрес і напруга</option>
+      <option>Профілактика</option>
+    </select>
+    <a href="#booking" class="btn-primary" style="align-self:center; margin-top:8px; padding:14px 48px;">Підібрати програму</a>
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+<div class="promo-banner">
+  <p>Втомились? Покращимо Ваше самопочуття вже після першого відвідування.</p>
+  <a href="#booking" class="btn-outline-white">Записатись на перший сеанс</a>
+</div>
+
+<!-- MASSAGE TYPES -->
+<section class="types-section" id="types">
+  <h2 class="section-title">Види масажу</h2>
+  <p class="section-sub">Обираємо програму індивідуально — залежно від вашого стану, скарг та побажань</p>
+  <div class="types-grid">
+    <div class="type-card">
+      <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=400&auto=format&fit=crop&q=80" alt="Класичний масаж">
+      <div class="type-card-body">
+        <h3>Класичний масаж</h3>
+        <p>Загальнозміцнюючий масаж усього тіла. Покращує кровообіг, знімає м'язову напругу.</p>
+        <div class="price">від 450 грн</div>
+      </div>
+    </div>
+    <div class="type-card">
+      <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?w=400&auto=format&fit=crop&q=80" alt="Спортивний масаж">
+      <div class="type-card-body">
+        <h3>Спортивний масаж</h3>
+        <p>Відновлення після тренувань, профілактика травм та підвищення спортивних результатів.</p>
+        <div class="price">від 550 грн</div>
+      </div>
+    </div>
+    <div class="type-card">
+      <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=400&auto=format&fit=crop&q=80" alt="Релакс масаж">
+      <div class="type-card-body">
+        <h3>Релаксаційний масаж</h3>
+        <p>Глибоке розслаблення нервової системи. Знімає стрес і тривогу, покращує сон.</p>
+        <div class="price">від 500 грн</div>
+      </div>
+    </div>
+    <div class="type-card">
+      <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&auto=format&fit=crop&q=80" alt="Масаж спини">
+      <div class="type-card-body">
+        <h3>Масаж спини та шиї</h3>
+        <p>Усуває болі в спині, шийний остеохондроз, покращує поставу та самопочуття.</p>
+        <div class="price">від 380 грн</div>
+      </div>
+    </div>
+    <div class="type-card">
+      <img src="https://images.unsplash.com/photo-1552693673-1bf958298935?w=400&auto=format&fit=crop&q=80" alt="Антицелюлітний масаж">
+      <div class="type-card-body">
+        <h3>Антицелюлітний масаж</h3>
+        <p>Покращує тонус шкіри, усуває целюліт та набряки, формує силует тіла.</p>
+        <div class="price">від 600 грн</div>
+      </div>
+    </div>
+    <div class="type-card">
+      <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=400&auto=format&fit=crop&q=80" alt="Лімфодренажний масаж">
+      <div class="type-card-body">
+        <h3>Лімфодренажний масаж</h3>
+        <p>Виведення токсинів, зменшення набряків та зміцнення імунної системи.</p>
+        <div class="price">від 650 грн</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIRST SESSION -->
+<section class="first-session">
+  <h2 class="section-title">Що вас чекає на першому сеансі?</h2>
+  <p class="section-sub">Від першого контакту до результату — ми дбаємо про ваш комфорт на кожному кроці</p>
+  <div class="session-grid">
+    <div class="session-image">
+      <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=600&auto=format&fit=crop&q=85" alt="Сеанс масажу">
+    </div>
+    <div class="session-steps">
+      <div class="step-item">
+        <div class="step-icon">1</div>
+        <div>
+          <h4>Консультація та діагностика</h4>
+          <p>Фахівець з'ясовує скарги, особливості стану здоров'я та підбирає оптимальну програму</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-icon">2</div>
+        <div>
+          <h4>Підготовка та комфорт</h4>
+          <p>Затишна кімната, приємна температура, спокійна музика — все для вашого розслаблення</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-icon">3</div>
+        <div>
+          <h4>Сеанс масажу</h4>
+          <p>Виконання процедури з урахуванням індивідуальних особливостей та ваших побажань</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-icon">4</div>
+        <div>
+          <h4>Рекомендації спеціаліста</h4>
+          <p>Після сеансу отримаєте поради щодо домашнього догляду та кількості процедур</p>
+        </div>
+      </div>
+      <a href="#booking" class="btn-primary" style="margin-top:8px;">Записатись зараз</a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST / ABOUT -->
+<section class="trust-section" id="about">
+  <h2 class="section-title">З турботою про Вас</h2>
+  <p class="section-sub">Ми дотримуємось найвищих стандартів якості та безпеки</p>
+  <div class="trust-inner">
+    <div>
+      <ul class="trust-list">
+        <li>Сертифікований фахівець з 10+ роками досвіду в масажній терапії</li>
+        <li>Тільки сертифіковані органічні олії та матеріали</li>
+        <li>Повна стерильність та дотримання санітарних норм</li>
+        <li>Індивідуальний підхід до кожного клієнта</li>
+        <li>Приємна затишна атмосфера та конфіденційність</li>
+        <li>Гнучкий графік — у зручний для вас час</li>
+      </ul>
+    </div>
+    <div class="certs-grid">
+      <div class="cert-box">
+        <div class="cert-icon">🎓</div>
+        <p>Диплом масажиста<br>Медичний коледж<br>2012 р.</p>
+      </div>
+      <div class="cert-box">
+        <div class="cert-icon">📜</div>
+        <p>Сертифікат<br>Спортивний масаж<br>Міжнародний курс</p>
+      </div>
+      <div class="cert-box">
+        <div class="cert-icon">🏆</div>
+        <p>Сертифікат<br>Лімфодренаж<br>2020 р.</p>
+      </div>
+      <div class="cert-box">
+        <div class="cert-icon">⭐</div>
+        <p>500+ задоволених<br>клієнтів щороку<br>з 2013 р.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALIST -->
+<div class="specialist-section">
+  <div class="specialist-image"></div>
+  <div class="specialist-text">
+    <div class="eyebrow">Ваш фахівець</div>
+    <h2>Олег Савченко<br><span style="font-size:18px; font-weight:400; opacity:0.75">Масажист-терапевт</span></h2>
+    <p>Більше 10 років практики у сфері лікувального та релаксаційного масажу. Регулярно підвищую кваліфікацію на міжнародних семінарах. Кожен клієнт для мене — унікальна особистість зі своїми потребами. Моя мета — щоб ви відчули реальне покращення вже після першого сеансу.</p>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <h2 class="section-title">Відгуки та результати</h2>
+  <p class="section-sub">Що кажуть наші клієнти після перших сеансів</p>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-avatar">
+          <img src="https://i.pravatar.cc/100?img=32" alt="Аліна">
+        </div>
+        <div>
+          <div class="review-name">Аліна К.</div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+      </div>
+      <p class="review-text">Вже після 3 сеансів хронічний біль у спині значно зменшився. Фахівець дуже уважний, пояснює кожен крок. Дуже задоволена результатом!</p>
+    </div>
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-avatar">
+          <img src="https://i.pravatar.cc/100?img=52" alt="Михайло">
+        </div>
+        <div>
+          <div class="review-name">Михайло В.</div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+      </div>
+      <p class="review-text">Займаюсь спортом і регулярно ходжу на спортивний масаж. Відновлення набагато швидше, м'язи не «забиваються». Рекомендую всім спортсменам!</p>
+    </div>
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-avatar">
+          <img src="https://i.pravatar.cc/100?img=47" alt="Оксана">
+        </div>
+        <div>
+          <div class="review-name">Оксана Т.</div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+      </div>
+      <p class="review-text">Атмосфера чудова — спокійна, затишна. Після релакс-масажу відчуваю себе як нова людина. Тепер ходжу кожні два тижні для профілактики стресу.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <h2 class="section-title">Ціни</h2>
+  <p class="section-sub">Прозорі ціни без прихованих доплат. Оплата після процедури.</p>
+  <div class="pricing-table">
+    <div class="pricing-row header">
+      <span>Послуга</span>
+      <span>Тривалість</span>
+      <span style="text-align:right">Вартість</span>
+    </div>
+    <div class="pricing-row">
+      <span class="price-name">Масаж спини та шиї</span>
+      <span class="price-duration">30 хв</span>
+      <span class="price-amount">380 грн</span>
+    </div>
+    <div class="pricing-row">
+      <span class="price-name">Класичний масаж (тіло)</span>
+      <span class="price-duration">60 хв</span>
+      <span class="price-amount">450 грн</span>
+    </div>
+    <div class="pricing-row">
+      <span class="price-name">Релаксаційний масаж</span>
+      <span class="price-duration">60 хв</span>
+      <span class="price-amount">500 грн</span>
+    </div>
+    <div class="pricing-row">
+      <span class="price-name">Спортивний масаж</span>
+      <span class="price-duration">60 хв</span>
+      <span class="price-amount">550 грн</span>
+    </div>
+    <div class="pricing-row">
+      <span class="price-name">Антицелюлітний масаж</span>
+      <span class="price-duration">60 хв</span>
+      <span class="price-amount">600 грн</span>
+    </div>
+    <div class="pricing-row">
+      <span class="price-name">Лімфодренажний масаж</span>
+      <span class="price-duration">75 хв</span>
+      <span class="price-amount">650 грн</span>
+    </div>
+    <div class="pricing-row">
+      <span class="price-name">Курс 10 сеансів (економія 15%)</span>
+      <span class="price-duration">—</span>
+      <span class="price-amount">від 3 825 грн</span>
+    </div>
+  </div>
+  <div class="pricing-cta">
+    <a href="#booking" class="btn-primary">Записатись зараз</a>
+  </div>
+</section>
+
+<!-- GIFT CERTIFICATE -->
+<div class="gift-section">
+  <div class="gift-image"></div>
+  <div class="gift-text">
+    <h2>Подарунковий сертифікат на будь-який вид масажу</h2>
+    <p>Подаруйте близьким турботу про себе. Сертифікат дійсний 12 місяців, можна обрати будь-яку послугу.</p>
+    <a href="tel:+380991234567" class="btn-gold">Замовити сертифікат</a>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <h2 class="section-title">Відповіді для вас на ваші питання</h2>
+  <p class="section-sub" style="margin-bottom:40px;">Найпоширеніші запитання наших клієнтів</p>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Чи болить масаж? <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">Якісний масаж не повинен бути болісним. Можливі легкі відчуття дискомфорту в зонах напруги — це нормально. Завжди говоріть фахівцю про інтенсивність тиску, і він підлаштується під ваш комфорт.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Скільки сеансів потрібно? <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">Для релаксації достатньо 1–2 сеансів. При хронічних болях та напрузі рекомендується курс від 5–10 сеансів. Фахівець підбере оптимальну кількість після першої консультації.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Скільки тривалість процедури? <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">Залежно від виду масажу від 30 до 90 хвилин. Масаж спини — 30 хв, масаж усього тіла — 60–90 хв. Точний час вказано в прайсі.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Чи є протипоказання? <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">Так, є ряд протипоказань: гострі запальні процеси, тромбоз, онкологія, відкриті рани. Перед першим сеансом фахівець проведе консультацію та уточнить стан здоров'я.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Чи потрібно приносити щось із собою? <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">Нічого не потрібно. У нас є все необхідне: рушники, одноразові простирадла, якісні масажні олії. Приходьте і відпочивайте!</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Як записатись на масаж? <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">Можна записатися через форму на сайті, зателефонувати або написати у Viber/Telegram. Ми підберемо зручний для вас час.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Як скасувати запис? <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">Скасування або перенесення запису можливе не пізніше ніж за 2 години до початку сеансу. Просто зателефонуйте або напишіть нам.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING FORM -->
+<section class="booking-section" id="booking">
+  <h2 class="section-title">Оберіть зручний спосіб запису</h2>
+  <p class="section-sub">Заповніть форму і ми зв'яжемось з вами протягом 15 хвилин</p>
+  <div class="booking-inner">
+    <div class="booking-form-2">
+      <div class="form-row">
+        <input type="text" placeholder="Ваше ім'я">
+        <input type="tel" placeholder="Телефон">
+      </div>
+      <select>
+        <option value="">Вид масажу</option>
+        <option>Класичний масаж</option>
+        <option>Спортивний масаж</option>
+        <option>Релаксаційний масаж</option>
+        <option>Масаж спини та шиї</option>
+        <option>Антицелюлітний масаж</option>
+        <option>Лімфодренажний масаж</option>
+      </select>
+      <div class="form-row">
+        <input type="date">
+        <select>
+          <option value="">Час</option>
+          <option>09:00</option>
+          <option>10:00</option>
+          <option>11:00</option>
+          <option>12:00</option>
+          <option>13:00</option>
+          <option>14:00</option>
+          <option>15:00</option>
+          <option>16:00</option>
+          <option>17:00</option>
+          <option>18:00</option>
+          <option>19:00</option>
+        </select>
+      </div>
+      <button class="btn-primary" onclick="alert('Дякуємо! Ми зв\'яжемось з вами найближчим часом.')">Записатись</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section class="contacts-section" id="contacts">
+  <div class="contacts-inner">
+    <h2>Контакти</h2>
+    <div class="contacts-grid">
+      <div class="contact-item">
+        <h4>Телефон</h4>
+        <p><a href="tel:+380991234567">+38 (099) 123-45-67</a><br><a href="tel:+380671234567">+38 (067) 123-45-67</a></p>
+      </div>
+      <div class="contact-item">
+        <h4>Адреса</h4>
+        <p>м. Дніпро<br>вул. Центральна, 15, оф. 3</p>
+      </div>
+      <div class="contact-item">
+        <h4>Графік роботи</h4>
+        <p>Пн–Пт: 09:00 – 20:00<br>Сб–Нд: 10:00 – 18:00</p>
+      </div>
+    </div>
+    <div class="social-links">
+      <a class="social-link" href="#" title="Instagram">📷</a>
+      <a class="social-link" href="#" title="Telegram"><img src="data:image/png;base64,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" alt="Telegram" width="22" height="22" style="border-radius:50%;display:block;"></a>
+      <a class="social-link" href="#" title="Viber">📱</a>
+      <a class="social-link" href="#" title="Facebook"><img src="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAIAAgADASIAAhEBAxEB/8QAHAABAAEFAQEAAAAAAAAAAAAAAAkCBQYHCAME/8QAPBABAAEDAwAFCAYKAwEAAAAAAAECAwQFBhEHEjFBcRMhIiNRYYGRCBVSYqGxFBYkMkNygpLR4TNCwaL/xAAaAQEBAAMBAQAAAAAAAAAAAAAABgIEBQMB/8QAJxEBAAICAQMDBQEBAQAAAAAAAAECAwQREiExBUFREyIyYdGRsYH/2gAMAwEAAhEDEQA/AOMgAB64uPfysijHxrVV27cnq0UUxzMy2dtLYWNh00ZWs00ZOT2xZ7bdHj9qfw8WzramTYtxSO3y8suauKO7B9B2vrGs8V4uN1LE/wAa76NHw75+HLONJ6ONOsxTXqOTdyq++ij0KP8AM/OGcUxFNMU0xEREcREdwoMHpeHH+UdU/v8AjnZNvJbx2WvC27oWHERY0rEiY7KqrcV1fOeZXG3atW44t26KI9lNMQrHQrStPxjhrTaZ8yAMnwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABRctWrkcXLdFceyqmJW7N27oWZExf0rEmZ7aqbcUVfOniV0GNsdbflHL7FpjxLB9W6ONNvRNWnZV7Fr7qa/To/wAx85YPr+19Y0XmvKxvKWI/jWvSo+PfHx4bwKoiqJiYiYnzTE97n5/S8GSPtjpn9fxs49vJXz3c6Dae7dhY2ZTXl6NTRjZPbNnst1+H2Z/Dw7WscrHv4uRXj5Nqu1dtzxVRVHExKf2dTJr24vHb5dHFmrljs8gGs9R64mPeysm3jY9uq7duVRTRRTHnmXk2n0Xbdpw8KNZyqP2m/T6mJj9yie/xn8vGWzqa1tjJFI8e7yzZYxV5XbZW18fQcSLlyKbufcp9bd+z92n3fmyIFfixVxVilI7ONe83nmQBmxAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGO712vj69iTctxTaz7dPqrv2vu1e78mRDDLirlrNLxzEsqXmk8w55y8e9i5NzGyLdVu7bqmmumrtiXk2p0obcjMw6tZxKP2mxT66Ij9+iO/xj8vCGq0ht61tfJNJ8ezs4csZa8r3snSPrrcFjGrpmbFHrL38kd3xniPi3hTEU0xTTERERxER3MH6INPizo+RqNdPp5NzqUz9yn/cz8mcKD0vB9PBFve3f+Odt5OrJx8ADpNUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAqiKqZpqiJiY4mJ72j966R9S7gv4tFMxYr9ZZ/knu+E8x8G8GD9L+nxe0jH1Gin08e51Kp+5V/uI+bm+qYIyYJt717/ANbWpk6cnHyyTaWNGHtnTrERxMY9NVUe+qOtP4zK6KLFEW7Nu3HZTTFMfCFboUr0Vivw1rTzMyAMnwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWvd2NGZtjUbExzM49VVMe+mOtH4xC6KL9EXLFy3PZVTNPzhjevXWa/L7WeJiVYDJ8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZHsbZW4t56h+iaHg1XaaZjyuRX6NmzH3qv8AyOZnuhja9aR1WniH2ImZ4hjjJNo7G3XuuuI0PRcnItTPE5FUdSzT411cU/Dnl0d0e9BW2NAptZeuxGuahHnmLtPGPRPuo/7eNXPhDbNm1bs2qLVm3Rbt0RFNNFEcRTHsiI7HH2PWK17Yo5/ct3HpTPe8udNs/Rvyq6aLu5NwW7P2rGDb68/31cRE/wBMti6J0I9HemRE16Rd1C5H/fMyKqv/AJp4p/BsgcrJv7GTzb/Ozcrr46+IWXT9pbW0+IjB23pGNx328K3TPz45Xa1YsWoiLVm3biOyKaYh6DVm1reZesREeABi+gAAAAAI8gF2nwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAG/OgDogpzqbG6914szizxcwcG5H/L7LlyPs+ynv7Z83b4bGxTBTru9MeO2S3ELJ0NdC+buimzre4/K4OjVelatR6N7KjumPs0e/tnu9rqDRdL07RdNs6bpWHZw8SzHFu1ap4iP8z7Znzy+yIiIiIjiI7IErtbeTZtzbx8Otiw1xR2AGq9gAAAAAAAAAAAEeQC7T4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADI+jjamZvPd2HoeJzRTcnr5F2I58laj96r/yPbMxDG9opWbW8Q+xE2niGf8A0dejONz6jG49bx+to2Jc4tWq482Vdju476Ke/wBs+b2uq4iIiIiIiI7Ih8eiaZg6LpGLpWm2KbGJi24t2qKe6I/OZ7ZnvmX2JDb2rbOTqnx7O1hxRirwANV6gAAAAAAAAAAAAAI8gF2nwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB1n9GPZsaBsuNcy7XGoaxEXYmY89Fj/pHx/e+Mexzh0Z7cr3XvnS9DiJm1fvRORMd1qn0q593oxMR75h3PZt27Nqi1aopot0UxTTTTHEUxHZEOL6xsdNYxR795b2lj5mbyqATzpAAAAAAAAAAAAAAAAI8gF2nwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHQP0P8AQorzNa3Jdo/4qKcOxV76vTr+PEUfOXRjXH0bdLjTOiTTK5p6tzNruZVz39aqaaf/AJppbHSG/k+psWn/AM/x2tevTjiABpvYAAAAAAAAAAAiYnsnkAAAAEeQC7T4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADvPYeHGn7I0LBiOPIadYtz4xbp5/Fenni24tY1q1EcRRRFMR4Q9ENaeq0y78RxHAAxfQAAAAAAAGlOnbpiv7Xz69t7Zi1VqdFMTk5VdPWpx+Y5immmfNNfExPn5iPZM9nPWs7w3VrN2q5qe4dTyZqnnq1ZNUUR4UxPEfCHxbj1C7q24NQ1S9VNVzLybl6qZ9tVUz/6t6w1dPHgpERHf5cXLmtkt57Krlyu5V1rldVdXtqnmVINt4gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJDQEIoAAAAAAAAAAEeQC7T4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACQ0BCKAAAAAAAAAABHkAu0+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAkNAQigAAAAAAAAAAR5ALtPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJDQEIoAAAAAAAAAAEeQC7T4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACQ0BCKAAAAAAAAAAAAAAAAAAAAAAAAAAAYV03bm/VXo41LOtXOpl36f0XF4nz+Ur5jmPfFPWq/pZq5e+llub6w3Zibax7nNjTLflL0RPbeuRE8T4U9X+6W5oYPrZ4rPjzLx2MnRjmWkwFe4oAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACQ0BCKAAAAAAAAAAAAAAAAAAAAAAAAAAB8WvanjaLombq2ZV1cfDsV3rntmKY54j3z2ODdf1PJ1rW83V8yrrZGZfrvXPZzVPPEe6Ox0p9LLc31ftPE21j3OL+p3PKXoifPFm3MTxPjV1f7ZcuqT0fB045yT7/8AHM3cnNun4AHXaQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACQ0BCKAAAAAAAAAAAAAAAAAAAAAAAAABhXTdub9VejjUs61c6mXfp/RcXifP5SvmOY98U9ar+lnjpOS8VjzLG1orEzLl3pu3N+tXSPqWdaudfEsVfouLxPMeTo5jmPdVV1qv6mEgtcdIx0iseIcO1ptMzIAzYgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJDQEIoAAAAAAAAAAAAAAAAAAAAAAAABy99LLc31huzE21j3ObGmW/KXoie29ciJ4nwp6v90ulNe1PG0XRM3Vsyrq4+HYrvXPbMUxzxHvnscG6/qeTrWt5ur5lXWyMy/XeuezmqeeI90djsej4OrJOSfb/rS3cnFen5fCAo3MAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASGgIRQAAAAAAAAAAAAAAAAAAAAAAAANKfSy3N9X7TxNtY9zi/qdzyl6InzxZtzE8T41dX+2XLrNum7c361dI+pZ1q518SxV+i4vE8x5OjmOY91VXWq/qYSr9DB9HBFZ8+ZcXYydeSZAG48QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEhoCEUAAAAAAAAAACPIBdp8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABIaAhFAAAAAAAAAAAjyAXafAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASGgIRQAAAAAAAAAAI8gF2nwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEhoCEUAAAAAAAAAACPIBdp8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABIaAhFAAAAAAAAAAAjyAXafAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASGgIRQAAAAAAAAAAI8gF2nwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEhoCEUAAAAAAAAAACPIBdp8AAAAAAAAAAAAAAAAABRYri5Yt3I7KqYqj4wrWvaOTGZtnTr8TzM49NNU++mOrP4xK6McduqsW+X20cTMADJ8AAAAAAAAAAAAAAAAAAAAAAAAAAAASGgIRQAAAAAAAAAAI8gF2nwAAAAAAAAAAAAAAABRfri3YuXJ7KaZq+UK1r3dkxh7Y1G/M8TGPVTTPvqjqx+MwxyW6azb4faxzMQxvog1CL2j5GnV1enjXOvTH3Kv9xPzZw0fsrV/qXcFjKrqmLFfq738k9/wnifg3hTMVUxVTMTExzEx3uf6Xn+pg6fevb+Nnbx9OTn5AHSaoAAAAAAAAAAAAAAAAAAAAAAAAAAACQ0BCKAAAAAAAAAABHkAu0+AAAAAAAAAAAAAAAAMG6X9QizpGPp1NXp5Fzr1R92n/cx8mc1TFNM1VTEREczM9zR29dX+utwX8qirmxR6uz/ACR3/GeZ+Lm+qZ4x4Jr727f1tamPqyc/Cytp9F24qcvDp0bKr/abFPqZmf36I7vGPy8GrHri5F7FybeTj3KrV23VFVFdM+eJT+ps218kXjx7ujmxRlrw6GGObK3Rj69iRbuTTaz7dPrbX2vvU+78mRq7FlrlrF6T2lxr0mk8SAPRiAAAAAAAAAAAAAAAAAAAAAAAAAAkNAQigAAAAAAAAAAR5ALtPgAAAAAAAAAAAAAAMd3rujH0HEm3bmm7n3KfVWvs/eq935sMuWuKs2vPEMqUm88QtPSjuKMPDnRsSv8Aab9Prpif3KJ7vGfy8YaseuVkXsrJuZORcquXblU1V1Vdsy8kht7NtjJN58ezs4cUYq8ADWer1xci/i5FGRjXarV23PWorpniYls7aO/MbMpoxNZqoxsnsi92W6/H7M/h4djVg2dbbya9uaT2+Hllw1yxxLoumYqpiqmYmJjmJjvGjtA3RrGi8UYuT17EfwbvpUfDvj4cM50npH069FNGo4t3Fr766PTo/wAx8pUGD1TBkj7vtn9/1zsmpkr47s4FrwtxaFmRE2NVxJmeymq5FFXyq4lcbd61cjm3dorj7tUS6FclbfjPLWmsx5hWAyfAAAAAAAAAAAAAAAAAAAAAAEhoCEUAAAAAAAAAACPIBdp8AAAAAAAAAAFFy9atxzcu0UR96qIW7N3HoWHEzf1XEiY7aabkV1fKnmWNsla/lPD7FZnxC6FUxTEzMxER55me5g+rdI+nWYmnTsW9lV91VfoUf5n5QwbX90axrXNGVk9SxP8ABtejR8e+fjy5+f1TBjj7Z6p/X9bOPUyW89mc7u35jYdNeJo1VGTk9k3u23R4fan8PFrHKyL+VkV5GTdru3bk81V1TzMy8hP7O3k2Lc38fDo4sNcUdgBrPV//2Q==" alt="Facebook" width="22" height="22" style="border-radius:6px;display:block;"></a>
+    </div>
+  </div>
+</section>
+
+<script>
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
